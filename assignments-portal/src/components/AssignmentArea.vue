@@ -34,6 +34,7 @@
             @error="handleUploadError"
             @success="(file) => handleUploadSuccess('demo_video', file)"
             :fileTypes="['video/*']"
+            :validateFile="validateDemoVideo"
             :upload-args="{
               upload_endpoint:
                 '/api/method/ff_assignment_portal.api.upload_assignment_submission',
@@ -44,7 +45,7 @@
                 >Attach Demo Video</Button
               >
               <p class="text-sm text-gray-500 mt-2 block" v-if="uploading">{{ progress }}% uploaded</p>
-              <p class="text-sm text-gray-500 mt-2 block" v-else>Only video files allowed upto 300MB allowed.</p>
+              <p class="text-sm text-gray-500 mt-2 block" v-else>{{ DEMO_VIDEO_LIMIT_TEXT }}</p>
               <ErrorMessage class="mt-2" :message="error" />
             </template>
           </ChunkedFileUploader>
@@ -224,6 +225,13 @@ const statusColorMap = {
 
 const selectedFileDoc = ref(null)
 const selectedDemoVideo = ref(null)
+
+const MAX_DEMO_VIDEO_SIZE = 300 * 1024 * 1024
+const DEMO_VIDEO_LIMIT_TEXT = 'Only video files up to 300 MB are allowed.'
+
+function validateDemoVideo(file) {
+  if (file.size > MAX_DEMO_VIDEO_SIZE) return DEMO_VIDEO_LIMIT_TEXT
+}
 
 function handleUploadSuccess(uploadType, file) {
   if (uploadType === 'demo_video') {
