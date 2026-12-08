@@ -11,7 +11,7 @@
         </p>
 
         <div class="mt-4 flex flex-row space-x-3">
-          <FileUploader
+          <ChunkedFileUploader
             @error="handleUploadError"
             @success="(file) => handleUploadSuccess('assignment', file)"
             :upload-args="{
@@ -26,10 +26,10 @@
               <p class="text-sm text-gray-500 mt-2 block" v-if="uploading">{{ progress }}% uploaded</p>
               <ErrorMessage class="mt-2" :message="error" />
             </template>
-          </FileUploader>
+          </ChunkedFileUploader>
 
         
-          <FileUploader
+          <ChunkedFileUploader
             v-if="props.day == 4"
             @error="handleUploadError"
             @success="(file) => handleUploadSuccess('demo_video', file)"
@@ -47,7 +47,7 @@
               <p class="text-sm text-gray-500 mt-2 block" v-else>Only video files allowed upto 300MB allowed.</p>
               <ErrorMessage class="mt-2" :message="error" />
             </template>
-          </FileUploader>
+          </ChunkedFileUploader>
 
           <Button
             @loading="submitAssignment.isLoading"
@@ -184,7 +184,6 @@
 
 <script setup>
 import {
-  FileUploader,
   Badge,
   createListResource,
   Spinner,
@@ -194,6 +193,7 @@ import {
 } from 'frappe-ui'
 import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/vue/24/solid'
 import dayjs from 'dayjs'
+import ChunkedFileUploader from './ChunkedFileUploader.vue'
 
 import { computed, ref } from 'vue'
 import { sessionUser } from '../../src/data/session'
