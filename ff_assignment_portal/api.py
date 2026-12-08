@@ -1,6 +1,9 @@
 import frappe
+from frappe import _
 
 from mimetypes import guess_type
+from frappe.handler import get_chunk_temp_path
+from frappe.storage.upload import check_declared_size
 from frappe.utils import cint
 
 
@@ -42,16 +45,19 @@ def upload_assignment_submission():
 
 	if "file" in files:
 		file = files["file"]
-		content = file.stream.read()
 		filename = file.filename
 
-		content_type = guess_type(filename)[0]
+		content_type = guess_type(filename)[0] or ""
 
 		if content_type not in ("application/zip", "video/mp4", "video/quicktime"):
 			if "video" in content_type:
 				frappe.throw(f"Only {frappe.bold('mp4')} or {frappe.bold('mov')} files supported for videos.")
-			else:	 
+			else:
 				frappe.throw("Only zip files are allowed")
+
+		content = read_upload(file, is_private)
+		if content is None:
+			return
 
 	frappe.local.uploaded_file = content
 	frappe.local.uploaded_filename = filename
@@ -69,6 +75,41 @@ def upload_assignment_submission():
 			"content": content,
 		}
 	).save(ignore_permissions=True)
+
+
+def read_upload(file, is_private):
+	"""Return the whole file, or None while more of its chunks are still to come.
+
+	Pilot's nginx refuses requests over 50 MB, so the portal sends files in chunks.
+	"""
+	if frappe.form_dict.chunk_index is None:
+		return file.stream.read()
+
+	index = int(frappe.form_dict.chunk_index)
+	offset = int(frappe.form_dict.chunk_byte_offset)
+	total_size = int(frappe.form_dict.total_file_size)
+	check_declared_size(total_size)
+
+	temp_path = get_chunk_temp_path(file.filename, is_private)
+	chunk = file.stream.read()
+	if offset < 0 or offset + len(chunk) > total_size:
+		temp_path.unlink(missing_ok=True)
+		frappe.throw(_("This chunk does not fit inside the file. Please upload the file again."))
+
+	# Writing at the chunk's offset, not appending, keeps a resent chunk from duplicating bytes.
+	with temp_path.open("r+b" if index else "wb") as f:
+		f.seek(offset)
+		f.write(chunk)
+		f.truncate()
+
+	if index < int(frappe.form_dict.total_chunk_count) - 1:
+		return None
+
+	content = temp_path.read_bytes()
+	temp_path.unlink()
+	if len(content) != total_size:
+		frappe.throw(_("The upload was incomplete. Please upload the file again."))
+	return content
 
 
 @frappe.whitelist()
