@@ -4,3 +4,4 @@
 
 [post_model_sync]
 ff_assignment_portal.ff_assignment_portal.doctype.ff_assignment_submission.patches.set_file_hashes
+ff_assignment_portal.patches.disable_replaced_scripts
