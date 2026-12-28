@@ -7,10 +7,10 @@ import frappe
 from pathlib import Path
 
 
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 
-class TestSQLProblemSolution(FrappeTestCase):
+class TestSQLProblemSolution(IntegrationTestCase):
 	def setUp(self):
 		test_pset = frappe.new_doc("SQL Problem Set")
 		test_pset.name = "test-pset"

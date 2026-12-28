@@ -2,7 +2,7 @@ from io import BytesIO
 from unittest.mock import patch
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 from werkzeug.datastructures import FileStorage
 
 from frappe.handler import get_chunk_temp_path
@@ -10,7 +10,7 @@ from frappe.handler import get_chunk_temp_path
 from ff_assignment_portal.api import read_upload
 
 
-class TestReadUpload(FrappeTestCase):
+class TestReadUpload(IntegrationTestCase):
 	"""Chunks of one upload are put back together into the whole file."""
 
 	content = b"0123456789"
