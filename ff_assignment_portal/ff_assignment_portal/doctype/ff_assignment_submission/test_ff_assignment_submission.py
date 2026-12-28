@@ -4,14 +4,14 @@
 from unittest.mock import patch
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 
 from ff_assignment_portal.ff_assignment_portal.doctype.ff_assignment_submission.ff_assignment_submission import (
 	FFAssignmentSubmission,
 )
 
 
-class TestFFAssignmentSubmission(FrappeTestCase):
+class TestFFAssignmentSubmission(IntegrationTestCase):
 	def test_similarity_score_generation(self):
 		# have a sample zip file
 		# create 2 submissions with different users
@@ -20,7 +20,7 @@ class TestFFAssignmentSubmission(FrappeTestCase):
 		pass
 
 
-class TestNotifyStudent(FrappeTestCase):
+class TestNotifyStudent(IntegrationTestCase):
 	"""The student is emailed only when there is feedback to send."""
 
 	def notify(self, feedback):

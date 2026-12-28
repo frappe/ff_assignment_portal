@@ -1,0 +1,322 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:FF-Checklist-{lms_evaluation}",
+ "creation": "2023-12-14 11:44:10.870833",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "assignments_summary_section",
+  "assignment_summary",
+  "section_break_fqqt",
+  "status",
+  "column_break_bpbt",
+  "round",
+  "next_round_deadline",
+  "assignment_review_section",
+  "checklist",
+  "section_break_ddgx",
+  "request_changes",
+  "column_break_dlsj",
+  "pass_assignment",
+  "section_break_m4js",
+  "lms_evaluation",
+  "column_break_evhc",
+  "student",
+  "student_name",
+  "checklist_section",
+  "env_folder_in_bench_directory",
+  "where_do_site_backups_go",
+  "public_vs_private_folders",
+  "where_do_i_place_static_assets_in_my_app",
+  "how_child_tables_are_modeled_behind_the_scenes",
+  "doc_events_in_hookspy_what_is_meant_by_asterisk",
+  "column_break_uroo",
+  "background_jobs__where_do_i_check_them_in_ui",
+  "how_to_publish__list_to_realtime_events",
+  "migrations_what_actually_happens",
+  "section_break_epcg",
+  "send_unchecked_topics",
+  "column_break_wwor",
+  "pass_evaluation",
+  "column_break_xzjb",
+  "fail_evaluation",
+  "section_break_ofag",
+  "additional_feedback"
+ ],
+ "fields": [
+  {
+   "fieldname": "assignments_summary_section",
+   "fieldtype": "Section Break",
+   "label": "Assignments Summary"
+  },
+  {
+   "fieldname": "assignment_summary",
+   "fieldtype": "HTML",
+   "label": "Assignment Summary"
+  },
+  {
+   "fieldname": "section_break_fqqt",
+   "fieldtype": "Section Break",
+   "hide_border": 1
+  },
+  {
+   "default": "Assignment Review Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Assignment Review Pending\nAssignment Changes Requested\nAssignment Passed\nPassed\nEvaluation Pending\nEvaluation on Hold\nFailed\nCertified",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_bpbt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "round",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Round",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_round_deadline",
+   "fieldtype": "Date",
+   "label": "Next Round Deadline",
+   "read_only": 1
+  },
+  {
+   "description": "Important points to tick-off other than the rest of the tasks",
+   "fieldname": "assignment_review_section",
+   "fieldtype": "Section Break",
+   "label": "Assignment Review"
+  },
+  {
+   "fieldname": "checklist",
+   "fieldtype": "Table",
+   "label": "Checklist",
+   "options": "FF Assignment Review Item",
+   "read_only_depends_on": "eval:!(doc.status === \"Assignment Changes Requested\" || doc.status === \"Assignment Review Pending\")"
+  },
+  {
+   "depends_on": "eval:(doc.status === \"Assignment Changes Requested\" || doc.status === \"Assignment Review Pending\")",
+   "fieldname": "section_break_ddgx",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "request_changes",
+   "fieldtype": "Button",
+   "label": "Request Changes"
+  },
+  {
+   "fieldname": "column_break_dlsj",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pass_assignment",
+   "fieldtype": "Button",
+   "label": "Pass Assignment"
+  },
+  {
+   "fieldname": "section_break_m4js",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lms_evaluation",
+   "fieldtype": "Link",
+   "label": "LMS Evaluation",
+   "options": "LMS Certificate Evaluation",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_evhc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "lms_evaluation.member",
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "User"
+  },
+  {
+   "fetch_from": "student.full_name",
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Student Name"
+  },
+  {
+   "description": "Disabled ones are now covered in final assignment.",
+   "fieldname": "checklist_section",
+   "fieldtype": "Section Break",
+   "label": "On Call Checklist"
+  },
+  {
+   "documentation_url": "https://frappeframework.com/docs/user/en/basics/architecture",
+   "fieldname": "env_folder_in_bench_directory",
+   "fieldtype": "Check",
+   "label": "env folder in bench directory"
+  },
+  {
+   "fieldname": "where_do_site_backups_go",
+   "fieldtype": "Check",
+   "label": "Where do site backups go?"
+  },
+  {
+   "fieldname": "public_vs_private_folders",
+   "fieldtype": "Check",
+   "label": "public vs private folders"
+  },
+  {
+   "documentation_url": "https://frappeframework.com/docs/v14/user/en/basics/static-assets",
+   "fieldname": "where_do_i_place_static_assets_in_my_app",
+   "fieldtype": "Check",
+   "label": "Where do I place static assets in my app?"
+  },
+  {
+   "fieldname": "how_child_tables_are_modeled_behind_the_scenes",
+   "fieldtype": "Check",
+   "label": "How child tables are modeled behind the scenes?"
+  },
+  {
+   "documentation_url": "https://frappeframework.com/docs/user/en/python-api/hooks",
+   "fieldname": "doc_events_in_hookspy_what_is_meant_by_asterisk",
+   "fieldtype": "Check",
+   "label": "doc_events in hooks.py What is meant by asterisk?"
+  },
+  {
+   "fieldname": "column_break_uroo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "background_jobs__where_do_i_check_them_in_ui",
+   "fieldtype": "Check",
+   "label": "Background Jobs / Where do I check them in UI?"
+  },
+  {
+   "documentation_url": "https://youtu.be/brFTwrAc7uU?si=22J0WZZORG7KputZ",
+   "fieldname": "how_to_publish__list_to_realtime_events",
+   "fieldtype": "Check",
+   "label": "How to publish / listen to realtime events?"
+  },
+  {
+   "description": "Which file changes require migration? (JSON) - Check `bench migrate` source code.",
+   "fieldname": "migrations_what_actually_happens",
+   "fieldtype": "Check",
+   "label": "Migrations (what actually happens)"
+  },
+  {
+   "depends_on": "eval:doc.status == \"Assignment Passed\"",
+   "fieldname": "section_break_epcg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "send_unchecked_topics",
+   "fieldtype": "Button",
+   "label": "Send Unchecked Topics"
+  },
+  {
+   "fieldname": "column_break_wwor",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pass_evaluation",
+   "fieldtype": "Button",
+   "label": "Pass Evaluation"
+  },
+  {
+   "fieldname": "column_break_xzjb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fail_evaluation",
+   "fieldtype": "Button",
+   "label": "Fail Evaluation"
+  },
+  {
+   "fieldname": "section_break_ofag",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Will be sent with Round 1 feedback",
+   "fieldname": "additional_feedback",
+   "fieldtype": "Markdown Editor",
+   "label": "Additional Feedback"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-28 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "FF Assignment Portal",
+ "name": "FF Evaluation Checklist",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "select": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Batch Evaluator"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Blue",
+   "title": "Passed"
+  },
+  {
+   "color": "Light Blue",
+   "title": "Assignment Passed"
+  },
+  {
+   "color": "Green",
+   "title": "Certified"
+  },
+  {
+   "color": "Orange",
+   "title": "Assignment Review Pending"
+  },
+  {
+   "color": "Red",
+   "title": "Failed"
+  },
+  {
+   "color": "Pink",
+   "title": "Assignment Changes Requested"
+  },
+  {
+   "color": "Purple",
+   "title": "Evaluation on Hold"
+  }
+ ],
+ "title_field": "student_name",
+ "track_changes": 1,
+ "track_seen": 1
+}
