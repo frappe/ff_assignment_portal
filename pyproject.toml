@@ -22,3 +22,4 @@ build-backend = "flit_core.buildapi"
 
 [tool.bench.frappe-dependencies]
 frappe = ">=16.0.0-dev"
+lms = ">=2.45.0"
