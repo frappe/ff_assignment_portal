@@ -126,7 +126,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-01-01 18:13:01.354538",
+ "modified": "2026-12-30 11:30:00.000000",
  "modified_by": "Administrator",
  "module": "FF Assignment Portal",
  "name": "FF Assignment Submission",
@@ -156,6 +156,10 @@
    "role": "LMS Student",
    "share": 1,
    "write": 1
+  },
+  {
+   "read": 1,
+   "role": "LMS Evaluator"
   }
  ],
  "sort_field": "modified",
